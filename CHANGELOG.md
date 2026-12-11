@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.6.2](https://github.com/krakn-dev/alldebrid-client/compare/v1.6.1...v1.6.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update Angular to 21.2.27 and ws to 7.5.14 ([#32](https://github.com/krakn-dev/alldebrid-client/issues/32)) ([a44a3ca](https://github.com/krakn-dev/alldebrid-client/commit/a44a3ca661152d577bdb93e92370501fd13343f5))
+
 ## [1.6.1](https://github.com/krakn-dev/alldebrid-client/compare/v1.6.0...v1.6.1) (2026-09-08)
 
 ### Changed
