@@ -4,7 +4,7 @@
 [![Latest release](https://img.shields.io/github/v/release/krakn-dev/alldebrid-client)](https://github.com/krakn-dev/alldebrid-client/releases/latest)
 [![Container image](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/krakn-dev/alldebrid-client/pkgs/container/alldebrid-client)
 [![Docker pulls](https://img.shields.io/docker/pulls/krakal/alldebrid-client)](https://hub.docker.com/r/krakal/alldebrid-client)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
 AllDebrid Client is a self-hosted web application for sending torrents to [AllDebrid](https://alldebrid.com), downloading completed files to local storage, and exposing the [qBittorrent](https://www.qbittorrent.org/) Web API surface used by [Sonarr](https://sonarr.tv/), [Radarr](https://radarr.video/), and [Logpose](https://github.com/jasanpreetn9/logpose).
 
@@ -78,4 +78,4 @@ Use [GitHub Issues](https://github.com/krakn-dev/alldebrid-client/issues) for re
 
 ## License
 
-AllDebrid Client is distributed under the [MIT License](LICENSE).
+AllDebrid Client is licensed under the [GNU Affero General Public License v3.0 only](LICENSE). Code from the original rdt-client project stays under its MIT license; see [NOTICE.md](NOTICE.md). Releases up to v1.6.1 were published under MIT.
