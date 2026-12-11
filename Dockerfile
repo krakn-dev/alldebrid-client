@@ -47,7 +47,7 @@ LABEL org.opencontainers.image.title="AllDebrid Client" \
       org.opencontainers.image.version="$VERSION" \
       org.opencontainers.image.created="$BUILD_DATE" \
       org.opencontainers.image.source="https://github.com/krakn-dev/alldebrid-client" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="AGPL-3.0-only AND MIT"
 
 ENV DataPath="/data/db" \
     XDG_CONFIG_HOME="/config/xdg" \
