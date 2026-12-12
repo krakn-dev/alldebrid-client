@@ -70,7 +70,7 @@ if ($Action -eq "Ensure") {
             -Program $normalizedProgramPath `
             -Enabled True `
             -Profile Any `
-            -RemoteAddress Any | Out-Null
+            -RemoteAddress LocalSubnet | Out-Null
 
         Write-Host "Firewall rule '$displayName' is configured for this application."
         exit 0
@@ -86,7 +86,7 @@ if ($Action -eq "Ensure") {
         -Program $normalizedProgramPath `
         -Enabled True `
         -Profile Any `
-        -RemoteAddress Any | Out-Null
+        -RemoteAddress LocalSubnet | Out-Null
     Write-Host "Created firewall rule '$displayName' for this application."
     exit 10
 }
