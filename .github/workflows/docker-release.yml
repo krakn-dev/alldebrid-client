@@ -44,6 +44,21 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
 
+      - name: Require a published stable release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          state=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '[.draft, .prerelease] | @tsv') || {
+            echo "No GitHub release exists for ${TAG}" >&2
+            exit 1
+          }
+          if [[ "$state" != $'false\tfalse' ]]; then
+            echo "Release ${TAG} is a draft or prerelease (draft, prerelease: ${state})" >&2
+            exit 1
+          fi
+
       - name: Checkout released source
         uses: actions/checkout@v7
         with:
