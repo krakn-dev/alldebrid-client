@@ -1,6 +1,6 @@
 # Docker
 
-The release workflow publishes multi-platform images to [GitHub Container Registry](https://github.com/krakn-dev/alldebrid-client/pkgs/container/alldebrid-client) as `ghcr.io/krakn-dev/alldebrid-client` and [Docker Hub](https://hub.docker.com/r/krakal/alldebrid-client) as `krakal/alldebrid-client` for `linux/amd64` and `linux/arm64`. Both registries receive the same tags from the same release build.
+The release workflow publishes multi-platform images to [GitHub Container Registry](https://github.com/krakn-dev/alldebrid-client/pkgs/container/alldebrid-client) as `ghcr.io/krakn-dev/alldebrid-client` for `linux/amd64` and `linux/arm64`.
 
 ## Docker Compose
 
@@ -9,7 +9,7 @@ Save this as `compose.yaml`:
 ```yaml
 services:
   alldebrid-client:
-    image: krakal/alldebrid-client:latest
+    image: ghcr.io/krakn-dev/alldebrid-client:latest
     container_name: alldebrid-client
     environment:
       PUID: 1000
@@ -62,7 +62,9 @@ docker compose up -d
 
 Successful release builds publish full-version tags plus rolling major, minor, and `latest` tags. Pin an image digest, rather than a mutable tag, when an exactly reproducible deployment is required.
 
-Existing Docker Hub installations can continue using `krakal/alldebrid-client` without changing their Compose file.
+### Moving from Docker Hub
+
+Releases after 1.6.1 are published only to GitHub Container Registry. The Docker Hub image `krakal/alldebrid-client` stays at 1.6.1 and receives no further updates. To keep updating, change the `image:` line in your Compose file to `ghcr.io/krakn-dev/alldebrid-client:latest`, then run the two update commands above. The data volumes are unchanged.
 
 Every successfully published release image is built from its matching Git tag and includes provenance and a software bill of materials.
 

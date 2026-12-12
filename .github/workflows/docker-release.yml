@@ -7,9 +7,6 @@ on:
         description: Existing release tag to publish
         required: true
         type: string
-    secrets:
-      DOCKERHUB_TOKEN:
-        required: true
   workflow_dispatch:
     inputs:
       tag:
@@ -26,7 +23,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOCKERHUB_IMAGE: krakal/alldebrid-client
   GHCR_IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
@@ -53,12 +49,6 @@ jobs:
         with:
           ref: ${{ steps.release.outputs.tag }}
 
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v4
-        with:
-          username: krakal
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
         with:
@@ -76,9 +66,7 @@ jobs:
         id: metadata
         uses: docker/metadata-action@v6
         with:
-          images: |
-            ${{ env.DOCKERHUB_IMAGE }}
-            ${{ env.GHCR_IMAGE }}
+          images: ${{ env.GHCR_IMAGE }}
           flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ steps.release.outputs.tag }}
