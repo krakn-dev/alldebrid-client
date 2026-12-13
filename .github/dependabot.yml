@@ -17,15 +17,19 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    # Angular pins its TypeScript range; a TypeScript major bump can't
-    # resolve and ran npm out of memory (update job, 2026-11-23).
+    # Angular majors (and the TypeScript range they pin) need `ng update`,
+    # not a version bump: grouped major bumps couldn't resolve (ERESOLVE,
+    # and npm out of memory on 2026-11-23). Minor and patch stay grouped.
     ignore:
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-eslint/*"
         update-types: ["version-update:semver-major"]
     groups:
       frontend-dependencies:
-        patterns:
-          - "*"
+        update-types: ["minor", "patch"]
     labels:
       - "dependencies"
 
