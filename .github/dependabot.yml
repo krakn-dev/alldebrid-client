@@ -17,6 +17,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Angular pins its TypeScript range; a TypeScript major bump can't
+    # resolve and ran npm out of memory (update job, 2026-11-23).
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       frontend-dependencies:
         patterns:
