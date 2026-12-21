@@ -3,7 +3,6 @@
 [![CI](https://github.com/krakn-dev/alldebrid-client/actions/workflows/ci.yml/badge.svg)](https://github.com/krakn-dev/alldebrid-client/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/krakn-dev/alldebrid-client)](https://github.com/krakn-dev/alldebrid-client/releases/latest)
 [![Container image](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/krakn-dev/alldebrid-client/pkgs/container/alldebrid-client)
-[![Docker pulls](https://img.shields.io/docker/pulls/krakal/alldebrid-client)](https://hub.docker.com/r/krakal/alldebrid-client)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
 AllDebrid Client is a self-hosted web application for sending torrents to [AllDebrid](https://alldebrid.com), downloading completed files to local storage, and exposing the [qBittorrent](https://www.qbittorrent.org/) Web API surface used by [Sonarr](https://sonarr.tv/), [Radarr](https://radarr.video/), and [Logpose](https://github.com/jasanpreetn9/logpose).
@@ -25,7 +24,7 @@ Save this as `compose.yaml`:
 ```yaml
 services:
   alldebrid-client:
-    image: krakal/alldebrid-client:latest
+    image: ghcr.io/krakn-dev/alldebrid-client:latest
     container_name: alldebrid-client
     environment:
       PUID: 1000
@@ -39,7 +38,7 @@ services:
     restart: unless-stopped
 ```
 
-Run `docker compose up -d`, then open `http://<host>:6500`. This uses the published Docker Hub image; building from source is not required.
+Run `docker compose up -d`, then open `http://<host>:6500`. This uses the published GitHub Container Registry image; building from source is not required.
 
 No login is required under the **No Authentication** default. Add the AllDebrid API key under **Settings → AllDebrid**, then review **Downloads** and **Storage** before adding a torrent. To enable username-and-password authentication, first save both credentials under **Settings → Account**, then select **General → Authentication → Username + Password** and sign in.
 

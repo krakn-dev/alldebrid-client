@@ -7,9 +7,6 @@ on:
         description: Existing release tag to publish
         required: true
         type: string
-    secrets:
-      DOCKERHUB_TOKEN:
-        required: true
   workflow_dispatch:
     inputs:
       tag:
@@ -26,7 +23,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOCKERHUB_IMAGE: krakal/alldebrid-client
   GHCR_IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
@@ -48,16 +44,25 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
 
+      - name: Require a published stable release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          state=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '[.draft, .prerelease] | @tsv') || {
+            echo "No GitHub release exists for ${TAG}" >&2
+            exit 1
+          }
+          if [[ "$state" != $'false\tfalse' ]]; then
+            echo "Release ${TAG} is a draft or prerelease (draft, prerelease: ${state})" >&2
+            exit 1
+          fi
+
       - name: Checkout released source
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.release.outputs.tag }}
-
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v4
-        with:
-          username: krakal
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
@@ -76,9 +81,7 @@ jobs:
         id: metadata
         uses: docker/metadata-action@v6
         with:
-          images: |
-            ${{ env.DOCKERHUB_IMAGE }}
-            ${{ env.GHCR_IMAGE }}
+          images: ${{ env.GHCR_IMAGE }}
           flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ steps.release.outputs.tag }}

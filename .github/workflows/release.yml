@@ -116,5 +116,3 @@ jobs:
     uses: ./.github/workflows/docker-release.yml
     with:
       tag: ${{ needs.release.outputs.tag_name }}
-    secrets:
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}

@@ -15,7 +15,7 @@ See [Configuration](configuration.md) for the distinction between startup values
 
 ## Docker
 
-Stable releases are published to GitHub Container Registry and Docker Hub when the container release job succeeds. Persist both `/data/db` and `/data/downloads`; the complete Compose examples and update procedure are in the [Docker guide](docker.md). Building from source is optional for local development.
+Stable releases are published to GitHub Container Registry (`ghcr.io/krakn-dev/alldebrid-client`) when the container release job succeeds. Persist both `/data/db` and `/data/downloads`; the complete Compose examples and update procedure are in the [Docker guide](docker.md). Building from source is optional for local development.
 
 ## Windows service
 
